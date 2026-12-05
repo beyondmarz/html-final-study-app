@@ -216,6 +216,20 @@ pre.ex mark{background:var(--mark);color:#202124;border-radius:2px;padding:0 2px
 .qterm{font-size:1.9rem;font-weight:700;line-height:1.15;margin:0 0 16px;letter-spacing:-0.015em}
 .exlabel{color:var(--muted);font-size:.88rem;margin:0}
 
+/* Annoying professor challenge */
+.mode.prof{padding-left:32px}
+.mode.prof::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:repeating-linear-gradient(-45deg,var(--bad) 0 6px,color-mix(in srgb,var(--bad) 20%,var(--surface)) 6px 12px)}
+.qstate{font-size:1.24rem;font-weight:600;line-height:1.5;margin:0 0 18px;padding:14px 18px;border-left:4px solid var(--mc);background:color-mix(in srgb,var(--mc) 14%,var(--surface))}
+ol.opts.tf{grid-template-columns:1fr 1fr}
+ol.opts.tf .opt{justify-content:center;align-items:center;padding:16px 12px;font-family:"Space Grotesk","IBM Plex Sans",sans-serif;font-size:1.18rem;font-weight:700}
+ol.opts.tf .otext{text-align:center}
+mark.trapw{background:color-mix(in srgb,var(--bad) 16%,transparent);color:inherit;text-decoration:underline wavy var(--bad);text-decoration-thickness:1.5px;text-underline-offset:5px;padding:0 2px;border-radius:2px}
+mark.trapw.safe{background:color-mix(in srgb,var(--ok) 16%,transparent);text-decoration-color:var(--ok)}
+.tfpane .pane-body>p+p{margin-top:10px}
+.tfstate{font-weight:600;padding:10px 12px;background:var(--bar);border-radius:3px}
+.traptag{display:inline-block;font-size:.84rem;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--bad-bg);color:var(--bad);border:1px solid var(--bad);white-space:nowrap}
+.traptag.safe{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+
 /* Results */
 .score{font-size:clamp(2.4rem,7vw,3.6rem);font-weight:700;line-height:1.05;margin:6px 0 10px;letter-spacing:-0.025em}
 table{border-collapse:collapse;width:100%;margin:16px 0 24px;font-size:.95rem;background:var(--surface);border:1px solid var(--line)}
@@ -517,6 +531,821 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 @8 [anim] Iteration count || The number of times an animation plays, which can be a number or infinite. ||img { ⟦animation-iteration-count: infinite;⟧ } ||~The default is 1. `infinite` repeats the animation forever.
 @8 [anim] Fill mode || The animation setting that decides whether the first or last step's styles apply before it starts or after it ends. ||img { ⟦animation-fill-mode: forwards;⟧ } ||~`forwards` keeps the final step's styles when the animation ends, and `backwards` applies the first step's styles during any delay. Without it, the element snaps back.
 @8 [anim] Play state || The animation setting that pauses or resumes an animation. ||img:hover { ⟦animation-play-state: paused;⟧ } ||~The values are `running`, the default, and `paused`. Pausing on hover is a common way to let users stop moving content.
+
+</script>
+
+<script type="text/plain" id="tfbank">
+@1 History of HTML | half
+HTML was created by Tim Berners-Lee, who also founded the ⟦WHATWG⟧.
+F || Tim Berners-Lee created HTML and founded the W3C in 1994. The WHATWG was formed in 2004 by developers from Apple, Mozilla, and Opera. || The first half is true, which makes the false second half easy to miss.
+
+@1 The W3C | true
+The W3C ⟦cannot⟧ force browser makers to follow its standards.
+T || The W3C publishes recommendations, and browser makers choose whether and when to follow them. It has no way to enforce them. || "Cannot" sounds too strong, but the W3C really has no enforcement power.
+
+@1 Deprecated features | abs
+Deprecated elements are ⟦never⟧ displayed by modern browsers.
+F || Deprecated elements are discouraged and may be removed someday, but most browsers still display them so older pages keep working. || "Never" turns a fair point about avoiding them into a false claim.
+
+@1 XHTML | true
+XHTML requires ⟦every⟧ element to be closed, including empty elements such as `<br />`.
+T || XHTML follows XML rules, so every element must be closed. Empty elements are closed with a slash before the final bracket. || "Every" is usually a red flag, but XHTML's rules really are that strict.
+
+@1 WHATWG and HTML5 | flip
+HTML5 was ⟦started by the W3C⟧ and later adopted by the WHATWG.
+F || It went the other way. The WHATWG started the work that became HTML5, and the W3C later adopted it as the starting point for its own HTML5 specification. || The two groups are swapped, so the order of events is reversed.
+
+@1 Tags and elements | abs
+⟦Every⟧ HTML element needs both an opening tag and a closing tag.
+F || Empty elements such as `<img>`, `<br>`, and `<hr>` hold no content, so they use a single tag. || "Every" ignores the empty elements.
+
+@1 Testing your code | true
+Most browsers will still display a page that contains HTML syntax errors.
+T || Browsers are forgiving and try to guess what you meant. That is why a validator is needed to catch the errors a browser hides.
+
+@1 Document head | swap
+The `<title>` element displays a heading at the top of the ⟦page body⟧.
+F || The title sets the text in the browser tab and is used for bookmarks. Visible headings come from `<h1>` through `<h6>`. || The page body was swapped in for the browser tab.
+
+@1 Images and links | half
+The `alt` attribute gives alternative text for screen readers and is required on the ⟦`<a>`⟧ element.
+F || The `alt` attribute belongs on `<img>`, not on links. Its purpose is described correctly, but the element is wrong. || The description is right, and only the element name is wrong.
+
+@1 Document structure | true
+The `<!DOCTYPE html>` line is ⟦not an HTML element⟧.
+T || The doctype is a declaration that tells the browser which version of HTML the page uses. It is an instruction to the browser, not an element, and it has no closing tag. || It sits in angle brackets like a tag, which makes it look like an element.
+
+@1 White space | abs
+White space you type in HTML code ⟦always⟧ appears on the page exactly as typed.
+F || Browsers collapse extra spaces, tabs, and line breaks into a single space. Only content inside `<pre>` keeps its spacing exactly. || "Always" ignores the normal rule. Spacing only survives inside `<pre>`.
+
+@1 Folder paths | swap
+A ⟦relative⟧ path starts with a slash and is measured from the site's root folder.
+F || That describes an absolute path. A relative path starts from the folder that holds the current file. || "Relative" was put where "absolute" belongs.
+
+@1 Text-level elements | half
+`<strong>` and `<b>` ⟦mean the same thing⟧, since both display as bold.
+F || Both display as bold, but `<strong>` marks text as important while `<b>` only draws attention to it. Screen readers and search engines can treat them differently. || The reason given is true, but the conclusion drawn from it is not.
+
+@1 Structural elements | true
+A page ⟦can have more than one⟧ `<header>` element.
+T || A page can have one header for the whole page, and articles or sections can have their own headers too. || Many students assume a page gets only one header, the way it gets one `<main>`.
+
+@1 Structural elements | abs
+The `<nav>` element must contain ⟦every⟧ link on the page.
+F || `<nav>` holds the major navigation links. Links in paragraphs, footers, and elsewhere do not need to be inside it. || "Every" turns its purpose into a rule that does not exist.
+
+@1 Character entities | swap
+`&copy;` is a ⟦numeric⟧ character reference.
+F || `&copy;` uses a name, so it is a character entity reference. The numeric version is `&#169;`. || "Numeric" was swapped in for "named."
+
+@1 Character entities | true
+Character entity references begin with an ampersand and end with a semicolon.
+T || For example, `&lt;`, `&gt;`, and `&copy;` all start with `&` and end with `;`.
+
+@1 Document head | swap
+`<meta charset="utf-8">` sets the ⟦language⟧ of the page.
+F || It sets the character encoding, which tells the browser how to read the text. The language is set with the `lang` attribute, as in `<html lang="en">`. || Character encoding was swapped for language.
+
+@1 Lists | half
+An ordered list uses `<ol>`, and each of its items uses ⟦`<oi>`⟧.
+F || Items in both ordered and unordered lists use `<li>`. There is no `<oi>` element. || The first half is right, which makes the made up tag easy to accept.
+
+@1 Description lists | true
+A single `<dt>` term in a description list can have ⟦more than one⟧ `<dd>` description.
+T || HTML allows several descriptions for one term, such as two meanings of the same word. || It sounds like terms and descriptions must pair up one to one, but they do not have to.
+
+@1 Hypertext attributes | swap
+`target="_blank"` makes a link ⟦download the file⟧ instead of opening it.
+F || `target="_blank"` opens the link in a new tab or window. Downloading is done with the `download` attribute. || The effect of a different attribute was swapped in.
+
+@1 WHATWG and HTML5 | abs
+The W3C and the WHATWG have ⟦never⟧ shared any work on HTML.
+F || The W3C adopted the WHATWG's draft as the starting point for its own HTML5 specification. || "Never" makes a claim the history contradicts.
+
+@1 XHTML | true
+XHTML 2.0 was ⟦never finished⟧.
+T || XHTML 2.0 was not backward compatible with existing pages, so browser makers would not adopt it, and the W3C stopped work on it. || It sounds unlikely that a W3C standard would be abandoned, but this one was.
+
+@1 Tags and elements | swap
+The same `id` value ⟦can be used on several elements⟧ on one page.
+F || An id must be unique on the page. To label several elements the same way, use a class. || The rule for classes was swapped in for ids.
+
+@2 Style precedence | flip
+Embedded styles ⟦override inline styles⟧ for the same element.
+F || It is the reverse. Inline styles apply directly to the element, so they override embedded and external styles. || The order of precedence is flipped.
+
+@2 Style precedence | true
+Without `!important`, an inline style overrides a conflicting rule from an external style sheet.
+T || Inline styles sit closest to the element, so they win over embedded and external rules. The `!important` part only makes the statement more precise.
+
+@2 Style precedence | abs
+When two rules conflict, the rule that appears last ⟦always⟧ wins.
+F || Specificity comes first. Order only breaks a tie between rules of equal specificity, so an earlier id rule still beats a later class rule. || "Always" skips the specificity check that comes before order.
+
+@2 Specificity | true
+An id selector is more specific than a class selector.
+T || Ids beat classes, and classes beat element names.
+
+@2 Colors | swap
+In `rgb(0, 255, 0)`, the 255 sets the amount of ⟦blue⟧.
+F || The values go red, green, blue, so the second value is green. This color is pure green. || The second value was called blue instead of green.
+
+@2 Inheritance | abs
+⟦Every⟧ CSS property is inherited by child elements.
+F || Text properties like `color` and `font-family` are inherited, but box properties like `border`, `padding`, and `margin` are not. || "Every" turns "many properties" into all of them.
+
+@2 Inheritance | true
+The `color` property is inherited by child elements.
+T || Setting `color` on the body colors the text of every element inside it unless another rule overrides it.
+
+@2 Units | swap
+`1.5rem` equals 1.5 times the font size of the ⟦parent⟧ element.
+F || A rem is based on the root `<html>` element's font size. The unit based on the parent's font size is em. || The parent was swapped in for the root.
+
+@2 Pseudo-classes and pseudo-elements | flip
+CSS3 tells pseudo-classes and pseudo-elements apart by giving ⟦pseudo-classes⟧ two colons.
+F || Pseudo-elements get two colons, as in `::first-letter`. Pseudo-classes keep one, as in `:hover`. || The two terms are swapped.
+
+@2 Importing style sheets | true
+`@import` rules must come before ⟦all⟧ other style rules in a style sheet.
+T || An `@import` placed after other rules is ignored. Only `@charset` may come before it. || "All" sounds absolute, but this rule really is that strict.
+
+@2 Character encoding in CSS | abs
+`@charset` can appear ⟦anywhere⟧ in a style sheet as long as it is outside a selector.
+F || `@charset` must be the very first line of the file, before anything else. || "Anywhere" ignores the one position where it works.
+
+@2 Fonts | true
+⟦`fantasy`⟧ is a real generic font family in CSS.
+T || The generic families are serif, sans-serif, monospace, cursive, and fantasy. || The name sounds made up, which is exactly why it gets used as a trap.
+
+@2 Colors | swap
+`#FF0000` and ⟦`rgb(0, 0, 255)`⟧ produce the same color.
+F || `#FF0000` is pure red. `rgb(0, 0, 255)` is pure blue. Red in RGB would be `rgb(255, 0, 0)`. || The 255 was moved from the red slot to the blue slot.
+
+@2 Colors | half
+In `hsl(120, 100%, 50%)`, 120 is the hue and 50% is the ⟦saturation⟧.
+F || 120 is the hue, but the values go hue, saturation, lightness. 100% is the saturation and 50% is the lightness. || The first half is correct, so the wrong label on the last value slips by.
+
+@2 Types of style sheets | true
+A browser applies its own styles even when a page has no style sheet at all.
+T || Browser styles, also called user agent styles, make headings large and links blue on an unstyled page.
+
+@2 Types of style sheets | swap
+User-defined styles are written by the ⟦page's author⟧.
+F || User-defined styles are set by the person viewing the page, through their browser settings. The author writes external, embedded, and inline styles. || The author was swapped in for the user.
+
+@2 Browser extensions | abs
+A vendor prefix such as `-webkit-` works in ⟦every⟧ browser.
+F || Each prefix targets one family of browsers. `-webkit-` was for WebKit and Blink browsers, and `-moz-` was for Firefox. || "Every" defeats the whole point of a browser specific prefix.
+
+@2 Selectors | true
+⟦Every⟧ element matched by `nav > a` is also matched by `nav a`.
+T || A direct child is also a descendant, so anything the child selector matches, the descendant selector matches too. The reverse is not true. || "Every" is usually a trap, but here it is correct.
+
+@2 Contextual selectors | swap
+`h2 + p` matches ⟦every⟧ paragraph that follows an h2 with the same parent.
+F || `h2 + p` matches only the paragraph immediately after the h2. Matching every later paragraph is what `h2 ~ p` does. || The general sibling selector's job was given to the adjacent sibling selector.
+
+@2 Attribute selectors | swap
+`a[href$=".pdf"]` matches links whose address ⟦begins⟧ with .pdf.
+F || `$=` means "ends with." "Begins with" is written `^=`. || "Begins" was swapped in for "ends."
+
+@2 Pseudo-classes | true
+Link pseudo-classes should be listed in the order `:link`, `:visited`, `:hover`, `:active`.
+T || They have equal specificity, so later rules override earlier ones. This order, often remembered as "LoVe HAte," lets each state show when it should.
+
+@2 Margins and padding | flip
+`margin: 10px 20px;` sets ⟦10px on the left and right⟧ and 20px on the top and bottom.
+F || The first value sets the top and bottom, and the second sets the left and right. So it is 10px on top and bottom, and 20px on the sides. || The two pairs of sides are reversed.
+
+@2 Margins and padding | flip
+An element's background ⟦never shows through its padding⟧.
+F || The background fills the padding area. It is the margin, outside the border, that is always transparent. || The behavior of margin was given to padding.
+
+@2 Font shorthand | true
+The `font` shorthand is ignored if it ⟦leaves out the font size⟧.
+T || The font size and font family are both required in the `font` shorthand. Leave either one out and the browser ignores the declaration. || It sounds too harsh to throw out the whole declaration, but that is what happens.
+
+@2 Aligning text | half
+`text-align: justify;` stretches ⟦every line, including the last one⟧, to reach both edges.
+F || Justified text stretches each line to both edges except the last line of the paragraph, which stays aligned to the left by default. || It is right about the stretching but wrong about the last line.
+
+@3 Floating elements | half
+An element can float left, right, or ⟦center⟧.
+F || Floats only go left or right. To center a block, give it a width and use `margin: 0 auto;`. || Two of the three options are real, which makes the made up one easy to accept.
+
+@3 Floating elements | true
+A floated element is taken out of the normal document flow.
+T || Floats leave the normal flow, which is why text wraps around them and why a container holding only floats can collapse.
+
+@3 Clearing floats | flip
+`clear: both;` makes an element ⟦wrap around⟧ floats on both sides.
+F || Clearing does the opposite. It pushes the element down below any floats so nothing sits beside it. || The effect of clearing is reversed.
+
+@3 Box model | swap
+The default value of `box-sizing` is ⟦`border-box`⟧.
+F || The default is `content-box`. Designers set `border-box` on purpose because it makes widths easier to predict. || The popular choice was swapped in for the actual default.
+
+@3 Border box model | true
+In the border box model, adding padding makes the content area ⟦smaller⟧ instead of making the element wider.
+T || The width includes the padding and border, so any padding you add is taken out of the content area. || It sounds backward, since padding usually adds space, but in border box it squeezes the content.
+
+@3 Content box model | swap
+In the content box model, the `width` property ⟦includes⟧ the padding and border.
+F || In the content box model, `width` covers only the content. Padding and border are added on top. Including them is how the border box model works. || The two box models are swapped.
+
+@3 Content box model | true
+This element is 224px wide on the page, not counting margins.
+```
+div {
+  box-sizing: content-box;
+  width: 200px;
+  padding: 10px;
+  border: 2px solid black;
+}
+```
+T || 200px of content, plus 10px of padding on each side, plus 2px of border on each side: 200 + 20 + 4 = 224px. || It is easy to add the padding and border on only one side and get 212px.
+
+@3 Container collapse | swap
+Container collapse happens when every child of a container is an ⟦inline element⟧.
+F || It happens when every child is floated. Floats do not count toward the container's height, so it shrinks to zero. || "Inline" was swapped in for "floated."
+
+@3 The after pseudo-element | true
+A clearfix rule using `::after` does nothing if it leaves out the `content` property.
+T || A `::before` or `::after` pseudo-element is never created without `content`, so there is no box to clear the floats. Because `content: ""` looks like it does nothing, it is tempting to think it is optional.
+
+@3 The after pseudo-element | swap
+Content generated by `::after` is placed ⟦outside the element⟧, after its closing tag.
+F || Generated content goes inside the element, after its existing content. That is why a clearfix inside a container can make the container stretch. || "Outside" was swapped in for "inside."
+
+@3 Display and layout | swap
+`text-align: center;` centers a ⟦block element⟧ inside its container.
+F || `text-align` centers inline content, such as text, inside the element. To center the block itself, use `margin: 0 auto;` with a set width. || What gets centered was swapped: the content, not the block.
+
+@3 Display and layout | true
+`margin: 0 auto;` centers a block element horizontally when the element is narrower than its container.
+T || With a width less than the container's, the automatic left and right margins split the leftover space evenly.
+
+@3 Page layout designs | swap
+A ⟦fluid⟧ layout sets widths in em units so the layout scales with the font size.
+F || That describes an elastic layout. A fluid layout uses percentages so it scales with the browser window. || "Fluid" was swapped in for "elastic."
+
+@3 Positioning | swap
+`position: relative;` ⟦removes the element from the normal flow⟧.
+F || A relatively positioned element stays in the flow, and its original space stays reserved. Removing it from the flow is what absolute positioning does. || The behavior of absolute positioning was given to relative.
+
+@3 Positioning | true
+An absolutely positioned element with no positioned ancestor is placed relative to the page.
+T || Absolute positioning uses the nearest positioned ancestor as its anchor. If there is none, it falls back to the page.
+
+@3 Positioning | swap
+`position: fixed;` places an element relative to its ⟦nearest positioned ancestor⟧.
+F || A fixed element is placed relative to the browser window. The nearest positioned ancestor is the anchor for absolute positioning. || The anchor for absolute positioning was swapped in.
+
+@3 Positioning | abs
+`top` and `left` move ⟦any⟧ element away from its normal spot.
+F || Offsets are ignored on static elements, and static is the default. The element needs a position such as relative, absolute, or fixed first. || "Any" ignores the default static position.
+
+@3 Stacking elements | true
+In a normal layout, `z-index` is ⟦ignored⟧ on an element with the default `position: static`.
+T || `z-index` only affects positioned elements in a normal layout. Flexbox and grid items are the exception. || "Ignored" sounds too strong, but in a normal layout it really has no effect.
+
+@3 Overflow | swap
+`overflow: scroll;` adds scroll bars ⟦only when⟧ the content does not fit.
+F || `overflow: scroll;` always shows scroll bars. Adding them only when needed is what `overflow: auto;` does. || The behavior of auto was given to scroll.
+
+@3 Clipping an element | abs
+The `clip` property works on an element ⟦whatever its position value is⟧.
+F || `clip` only works on absolutely positioned elements. || The wording removes the one requirement that matters.
+
+@3 Grid layouts | swap
+In a 12 column grid, an element that spans 3 columns takes up about ⟦33%⟧ of the row.
+F || 3 of 12 is one quarter, or 25%. About 33% would be 4 columns. || The percentage for 4 columns was swapped in.
+
+@3 CSS grids | true
+`grid-column: 1 / 3;` makes a grid item span ⟦two⟧ columns.
+T || The numbers are grid lines, not columns. Line 1 to line 3 surrounds two columns. || Seeing a 3 makes people expect three columns.
+
+@3 CSS grids | flip
+`grid-template-columns: 1fr 2fr;` makes the ⟦first⟧ column twice as wide as the second.
+F || The second column is 2fr, so it gets twice as much space as the first. || Which column is bigger is reversed.
+
+@3 Outlining a grid | true
+An outline does not take up any space in the layout.
+T || Unlike a border, an outline is drawn without changing the element's size, so it never pushes columns out of place.
+
+@3 The display style | swap
+`display: none;` hides an element but ⟦keeps its space⟧ on the page.
+F || `display: none;` removes the element completely, so it takes no space. Keeping the space is what `visibility: hidden;` does. || The behavior of `visibility: hidden` was swapped in.
+
+@3 Page layout designs | half
+Elastic layouts use em units, and fixed layouts use ⟦percentages⟧.
+F || Elastic layouts do use em units, but fixed layouts use pixels. Percentages belong to fluid layouts. || The first half is right, and the second half borrows from fluid layouts.
+
+@4 Figure boxes | abs
+A `<figcaption>` can be placed ⟦anywhere⟧ inside a `<figure>`.
+F || The caption must be the first or last child of the figure, which places it above or below the content. || "Anywhere" ignores the first or last rule.
+
+@4 Figure boxes | true
+A figure box can hold a code listing with ⟦no image⟧ in it.
+T || A figure holds any self-contained content the text refers to, including code, tables, quotations, and video. || Figures are so often images that people assume they must contain one.
+
+@4 Tiling | swap
+The default value of `background-repeat` is ⟦`no-repeat`⟧.
+F || The default is `repeat`, which tiles the image in both directions. That is why a small image can fill a large background. || A popular setting was swapped in for the default.
+
+@4 Tiling | swap
+`repeat-y` tiles a background image in a single ⟦horizontal⟧ row.
+F || The y axis runs up and down, so `repeat-y` makes a single vertical column. `repeat-x` makes a horizontal row. || The two axes are swapped.
+
+@4 Background attachment | true
+`background-attachment: fixed;` keeps the background in place relative to the browser window.
+T || A fixed background stays still while the content scrolls over it, which is how watermarks are made.
+
+@4 Background attachment | swap
+The default value of `background-attachment` is ⟦`local`⟧.
+F || The default is `scroll`, which moves the background with the element. `local` scrolls it with the element's own content. || A real value was swapped in for the default.
+
+@4 Background position | swap
+In `background-position: 10px 30px;`, the first value is measured from the ⟦top⟧ edge.
+F || The first value is horizontal, so it is measured from the left edge. The second value is vertical and is measured from the top. || The edge for the vertical value was given to the horizontal one.
+
+@4 Background position | true
+With no `background-position` set, a background image starts in the top left corner.
+T || The default is `0% 0%`, the top left of the padding box.
+
+@4 Background extent | flip
+`background-clip` sets where the background image ⟦starts⟧, and `background-origin` sets how far the background is painted.
+F || It is the reverse. `background-origin` sets the starting point, and `background-clip` sets how far the background is painted. || The two properties' jobs are swapped.
+
+@4 Background extent | true
+The default value of `background-clip` is `border-box`.
+T || By default the background is painted all the way under the border. Students often mix this up with `background-origin`, which defaults to `padding-box`.
+
+@4 Background origin | swap
+The default value of `background-origin` is ⟦`border-box`⟧.
+F || The default is `padding-box`, so the image starts just inside the border. `border-box` is the default for `background-clip`. || The default of `background-clip` was swapped in.
+
+@4 Background size | abs
+`background-size: cover;` ⟦always shows the entire image⟧.
+F || `cover` fills the whole element and may crop the image to do it. Showing the entire image is what `contain` does. || The wording describes contain, not cover.
+
+@4 Background size | true
+`background-size: contain;` can leave empty space in the element.
+T || `contain` keeps the whole image visible and keeps its proportions, so gaps can be left on two sides.
+
+@4 Background size | swap
+In `background-size: 200px 100px;`, 200px is the ⟦height⟧.
+F || The first value is the width and the second is the height, so the image is 200px wide and 100px tall. || Width and height are swapped.
+
+@4 Background shorthand | flip
+In the `background` shorthand, the size comes ⟦before⟧ the position.
+F || The position comes first, then a slash, then the size, as in `center / cover`. || The order is reversed.
+
+@4 Multiple backgrounds | true
+In a list of multiple backgrounds, the ⟦first⟧ image listed appears on top.
+T || Each image later in the list sits behind the ones before it. || People expect later items to cover earlier ones, but backgrounds stack the other way.
+
+@4 Multiple backgrounds | abs
+A background color can be included in ⟦any layer⟧ of a multiple background shorthand.
+F || The color sits beneath every image, so it is only allowed in the last layer. || "Any layer" ignores the last layer rule.
+
+@4 Borders | swap
+A border with a width and a color but no style shows up ⟦as a solid line⟧.
+F || The default border style is `none`, so nothing appears until a style is set. || It assumes solid is the default, when the default is none.
+
+@4 Rounded corners | true
+`border-radius: 50%;` on a square image turns it into a circle.
+T || A 50% radius on all four corners of a square curves the sides into a circle.
+
+@4 Box shadows | half
+In `box-shadow: 10px 5px 8px gray;`, 10px is the horizontal offset and 5px is the ⟦blur⟧.
+F || 10px is the horizontal offset and 5px is the vertical offset. The blur is the third value, 8px. || The first half is right, so the mislabeled second value slips by.
+
+@4 Semi-transparent objects | true
+`opacity: 0.5;` makes an element's text semi-transparent, ⟦not just its background⟧.
+T || Opacity fades the whole element, including its text, borders, and children. To fade only the background, use an `rgba()` background color. || Many students assume opacity only affects the background.
+
+@4 Gradients | swap
+With no direction given, a linear gradient runs from ⟦left to right⟧.
+F || The default direction is top to bottom. || The default direction was swapped.
+
+@4 Gradients | true
+`linear-gradient(90deg, red, blue)` runs from left to right.
+T || 0deg points up, and angles turn clockwise, so 90deg points to the right. People often guess that 90deg means top to bottom.
+
+@4 Transformations | flip
+`transform: translate(50px, 20px);` makes neighboring elements ⟦move into⟧ the element's old space.
+F || Transforms do not change the layout. The element's original space stays reserved, and its neighbors stay where they are. || The real behavior is reversed.
+
+@4 Rounded corners | swap
+In `border-radius: 10px 20px 30px 40px;`, 40px applies to the ⟦top left⟧ corner.
+F || The values go clockwise from the top left: top left 10px, top right 20px, bottom right 30px, and bottom left 40px. || The first corner was given the last value.
+
+@4 CSS filters | swap
+⟦`filter: sepia(100%);`⟧ turns an image black and white.
+F || Sepia gives an image a brownish, old photo tone. Black and white is `grayscale(100%)`. || A similar filter was swapped in.
+
+@4 Image maps | true
+An image's `usemap` value starts with a pound sign.
+T || For example, `usemap="#states"` connects the image to `<map name="states">`. The map's own name has no pound sign, which makes people doubt the image's value needs one.
+
+@5 Media queries | flip
+`@media (max-width: 480px)` applies to screens 480px wide ⟦or wider⟧.
+F || `max-width` is an upper limit, so it applies at 480px and narrower. "Or wider" would be `min-width`. || The direction of the limit is reversed.
+
+@5 Media queries | true
+A media query can be written in a `<link>` element's `media` attribute.
+T || For example, `<link href="print.css" rel="stylesheet" media="print" />` loads the file only for printing.
+
+@5 Mobile first | flip
+Mobile first design writes ⟦desktop styles first⟧ and uses max-width queries for phones.
+F || Mobile first writes phone styles first, then uses min-width queries to add styles for larger screens. || The approach described is the opposite one, desktop first.
+
+@5 Viewports | flip
+The visual viewport is ⟦always larger⟧ than the layout viewport.
+F || The visual viewport is the part you can see on screen, and it moves over the layout viewport, which holds the whole page. It is usually the same size or smaller. || The size relationship is reversed.
+
+@5 Viewports | true
+On a screen with a device pixel ratio of 2, one CSS pixel is drawn ⟦two device pixels wide⟧.
+T || The ratio says how many device pixels make up one CSS pixel across, so a 100px element is drawn 200 device pixels wide. || It sounds like the page should look twice as big, but it looks the same size, just sharper.
+
+@5 Viewports | swap
+`initial-scale=1` in the viewport meta element ⟦stops users from zooming⟧.
+F || `initial-scale=1` only sets the starting zoom level to 100%. Users can still zoom. || A different setting's effect was swapped in.
+
+@5 Flexbox | abs
+`display: flex;` makes ⟦every element inside⟧ the container a flex item, at any depth.
+F || Only direct children become flex items. Their own children are laid out normally unless they are flexboxes too. || The wording stretches a rule that only covers direct children.
+
+@5 Flexbox flow | true
+The default value of `flex-direction` is `row`.
+T || Unless you change it, items line up from left to right along a horizontal main axis.
+
+@5 Flexbox flow | swap
+The default value of `flex-wrap` is ⟦`wrap`⟧.
+F || The default is `nowrap`, so items stay on one line and shrink if needed. || A popular setting was swapped in for the default.
+
+@5 Flexbox flow | swap
+`flex-flow: row wrap;` sets an item's ⟦grow and shrink⟧ values.
+F || `flex-flow` is shorthand for `flex-direction` and `flex-wrap`, set on the flexbox. Grow and shrink belong to the `flex` shorthand on items. || The `flex` shorthand's job was given to `flex-flow`.
+
+@5 Flex sizes | true
+An item with `flex-grow: 0` takes ⟦none⟧ of the leftover space in its flexbox.
+T || A grow value of 0 means the item stays at its basis size. 0 is also the default. || "None" sounds extreme, but that is exactly what 0 means.
+
+@5 Flex sizes | half
+With `flex-grow: 1` and `flex-grow: 2`, the second item ends up ⟦exactly twice as wide⟧ as the first.
+F || The second item gets twice as much of the leftover space, but both start at their basis size. Unless both bases are 0, the second is not exactly twice as wide. || Twice the extra space is not the same as twice the width.
+
+@5 Flex sizes | swap
+In `flex: 1 1 200px;`, the values are listed in the order ⟦basis, grow, shrink⟧.
+F || The order is grow, shrink, then basis. This item grows by 1, shrinks by 1, and starts at 200px. || The order is scrambled.
+
+@5 Flexbox layouts | true
+An item with `order: -1` appears ⟦before⟧ items with no order set.
+T || Items with no order set have an order of 0, and lower numbers come first. || Negative numbers look invalid, but they are allowed.
+
+@5 Flexbox layouts | swap
+`justify-content` aligns flex items along the ⟦cross⟧ axis.
+F || `justify-content` works on the main axis. The cross axis is handled by `align-items`. || The two axes are swapped.
+
+@5 Flexbox layouts | abs
+`align-content` changes the layout of ⟦any⟧ flexbox, even one whose items all fit on one line.
+F || `align-content` spaces out lines of items, so it only has a visible effect when items wrap onto more than one line. || "Any" ignores the need for several lines.
+
+@5 Print styles | true
+`@page` styles the printed page box, ⟦not individual elements⟧.
+T || `@page` sets things like the page size and margins. Elements are styled with normal rules, usually inside `@media print`. || It sounds like a print rule should style the content, but `@page` only styles the sheet itself.
+
+@5 Print styles | swap
+`@page { size: 8.5in 11in; }` prints the page in ⟦landscape⟧.
+F || The first value is the width and the second is the height. 8.5 inches wide by 11 inches tall is portrait. || Portrait was swapped for landscape.
+
+@5 Print styles | swap
+`page-break-⟦after⟧: always;` on an h1 makes each heading start at the top of a new page.
+F || That forces a break after the heading, separating it from its own content. Starting each heading on a new page needs `page-break-before: always;`. || "After" was swapped in for "before."
+
+@5 Print styles | flip
+⟦Widows⟧ set the minimum number of lines left at the bottom of a page.
+F || That describes orphans. Widows set the minimum number of lines carried over to the top of the next page. || Widows and orphans are swapped.
+
+@5 Print styles | true
+Widows and orphans ⟦both default to 2⟧.
+T || By default, at least two lines of a paragraph stay together at the bottom of one page and at the top of the next. || It sounds like an oddly specific detail to be true, but it is.
+
+@5 Print styles | true
+`@page:first` styles ⟦only⟧ the first printed page.
+T || The `:first` pseudo-class targets just the first page. `:left` and `:right` target facing pages. || "Only" is usually a warning sign, but here it is accurate.
+
+@5 Print styles | swap
+The ⟦`page` property⟧ creates a named page style.
+F || A named page style is created with `@page`, as in `@page wide { … }`. The `page` property then sends an element to that named page. || The property that uses a page name was swapped in for the rule that creates one.
+
+@5 Print styles | true
+`word-wrap: break-word;` lets a long URL break onto the next line.
+T || Long addresses have no spaces, so they cannot wrap normally. `break-word` lets the browser split them so they stay on the page.
+
+@5 Media queries | swap
+The keyword `only` in a media query makes the rule apply ⟦only once⟧, when the page loads.
+F || `only` hides the rule from older browsers that do not understand media queries. Media queries are checked continuously, not just once. || The word "only" is reused to suggest a different meaning.
+
+@6 Web tables | swap
+A table's columns are created with ⟦`<col>` elements that hold each column's cells⟧.
+F || HTML has no element that holds a column's cells. Columns come from the cells in each row. `<col>` is an empty element used only to style columns. || What `<col>` does is overstated.
+
+@6 Table rows | true
+The number of columns in a table comes from the cells in its rows.
+T || A row with four cells creates four columns. That is why spanning cells change how many cells a row needs.
+
+@6 Table cells | swap
+`<th>` cells are displayed in ⟦italic⟧ by default.
+F || Heading cells are displayed bold and centered by default. || Bold was swapped for italic.
+
+@6 Table borders | swap
+The default value of `border-collapse` is ⟦`collapse`⟧.
+F || The default is `separate`, which is why default table borders look doubled. || A popular setting was swapped in for the default.
+
+@6 Table borders | true
+`border-spacing` has ⟦no effect⟧ when a table's borders are collapsed.
+T || Collapsed cells share their borders and touch, so there is no space between them to set. || "No effect" sounds too absolute, but it is accurate.
+
+@6 Table borders | flip
+When collapsed borders conflict, the ⟦narrower⟧ border is drawn.
+F || The wider border wins. If they are the same width, the border style decides. || The rule is reversed.
+
+@6 Spanning cells | swap
+`rowspan="3"` stretches a cell across three ⟦columns⟧.
+F || `rowspan` stretches a cell down across three rows. Stretching across columns is `colspan`. || Rows were swapped for columns.
+
+@6 Spanning cells | true
+The row below a cell with `rowspan="2"` needs ⟦one fewer⟧ cell than normal.
+T || The spanning cell already fills that spot in the next row, so that row leaves one cell out. || It sounds like the next row should get an extra cell, but it is the opposite.
+
+@6 Captions | abs
+The `<caption>` element can be placed ⟦anywhere⟧ inside a table.
+F || The caption must come directly after the opening `<table>` tag, as its first child. || "Anywhere" ignores the first child rule.
+
+@6 Captions | swap
+⟦`caption-side: left;`⟧ is the standard way to place a caption beside a table.
+F || The standard values of `caption-side` are `top` and `bottom`. It places the caption above or below the table, not beside it. || A value that sounds reasonable is not one of the standard values.
+
+@6 Captions | true
+The default value of `caption-side` is `top`.
+T || Captions appear above the table unless you change it.
+
+@6 Captions | flip
+⟦`text-align`⟧ decides whether a caption sits above or below the table.
+F || `caption-side` decides above or below. `text-align` aligns the caption's text within that space. || The two properties' jobs are swapped.
+
+@6 Row groups | abs
+A table can have ⟦more than one⟧ `<thead>` element.
+F || A table can have only one `<thead>` and one `<tfoot>`. Only `<tbody>` can repeat. || The body's freedom to repeat was given to the head.
+
+@6 Row groups | true
+A table can have ⟦more than one⟧ `<tbody>` element.
+T || Several bodies let you split a long table into sections. || Since the head and foot cannot repeat, it is easy to assume the body cannot either.
+
+@6 Column groups | flip
+`<colgroup>` is placed ⟦after the table's rows⟧.
+F || A column group goes after the caption and before any rows, so the browser knows about the columns before it reads the cells. || The position is reversed.
+
+@6 Column groups | abs
+Setting `font-weight: bold;` on a `<col>` ⟦makes that column's text bold⟧.
+F || Columns only accept a few properties: background, border, width, and visibility. Text styles must go on the cells. || It assumes columns accept every property.
+
+@6 Table styles | true
+Where a row and a column cross, the ⟦row's background⟧ covers the column's background.
+T || Table styles rank from cells, then rows, row groups, columns, column groups, and finally the table. Rows rank above columns. || Columns are defined first in the HTML, so people expect them to win.
+
+@6 Table styles | swap
+The default vertical alignment of text in a table cell is ⟦top⟧.
+F || Cell content is centered vertically by default. Use `vertical-align: top;` to move it up. || Top was swapped in for middle.
+
+@6 Multi-column layouts | swap
+`column-count: 3;` creates ⟦a table⟧ with three columns.
+F || It flows the element's content into three newspaper style columns. No table is involved. || A multi-column layout was mistaken for a table.
+
+@6 Multi-column layouts | true
+`column-gap` sets the space between columns in a multi-column layout.
+T || The gap keeps the text in one column from running into the next.
+
+@6 Multi-column layouts | swap
+`column-rule` draws a border ⟦around each column⟧.
+F || The column rule is a single line drawn in the gap between columns, not a border around them. || Where the line is drawn was changed.
+
+@6 Multi-column layouts | swap
+`column-span: all;` and the `colspan` attribute are ⟦two names for the same feature⟧.
+F || `column-span` is CSS that lets an element stretch across newspaper style columns. `colspan` is an HTML attribute that stretches a table cell across table columns. || Two features with similar names were treated as one.
+
+@6 Web tables | true
+A table ⟦should not⟧ be used to build a page's layout.
+T || Tables are for tabular data. Using them for layout mixes structure with design and confuses screen readers, so CSS handles layout. || Tables were once common for layout, so the rule can sound wrong.
+
+@6 Table cells | abs
+`<th>` cells can ⟦only⟧ appear in the first row of a table.
+F || Heading cells can label rows too, so they often appear in the first column. || "Only" rules out row headings.
+
+@7 Form element | swap
+The ⟦`method`⟧ attribute gives the address of the program that receives the form data.
+F || The address goes in `action`. `method` sets how the data is sent, either get or post. || The two attributes' jobs are swapped.
+
+@7 Form element | true
+With `method="get"`, the form data appears in the URL.
+T || Get adds each field's name and value to the end of the address, which is why it is not used for passwords.
+
+@7 Form element | swap
+`method="post"` ⟦encrypts⟧ the form data before sending it.
+F || Post sends the data separately from the URL, but it does not encrypt it. Encryption comes from HTTPS. || Hiding data from the address bar was confused with encrypting it.
+
+@7 Data fields | flip
+A control with no `name` attribute ⟦still has its value submitted⟧.
+F || The server identifies each field by its name, so a control without one is left out of the submitted data. || The real behavior is reversed.
+
+@7 Option buttons | true
+Option buttons in the same group share the same `name` but each has its ⟦own⟧ `value`.
+T || The shared name groups them so only one can be picked. Each value tells the server which one was chosen. || It sounds contradictory to share one attribute and not the other, but that is how groups work.
+
+@7 Check boxes | swap
+The ⟦`selected`⟧ attribute makes a check box start out checked.
+F || Check boxes and option buttons use `checked`. `selected` is for `<option>` elements in selection lists. || Two similar attributes are swapped.
+
+@7 Selection lists | swap
+A selection list with `size="4"` lets the user pick ⟦up to four⟧ options.
+F || `size` sets how many options are shown at once. Picking several options requires the `multiple` attribute. || What `size` controls was changed.
+
+@7 Selection lists | true
+The `multiple` attribute lets a user pick more than one option from a selection list.
+T || Users then hold Ctrl, or Command on a Mac, while clicking to pick several options.
+
+@7 Text areas | swap
+The default text for a text area box goes in its ⟦`value` attribute⟧.
+F || `<textarea>` is two-sided, so its default text goes between the opening and closing tags. || The way `<input>` works was given to `<textarea>`.
+
+@7 Data lists | flip
+A data list ⟦limits the user⟧ to the values it lists.
+F || A data list only suggests values. The user can still type anything. Limiting choices is what a selection list does. || The real behavior is reversed.
+
+@7 Input boxes | true
+Placeholder text is ⟦not⟧ submitted with the form.
+T || A placeholder is only a hint that disappears when the user types. A default value, set with `value`, is what gets submitted. || It sits inside the box like real text, so people assume it is sent.
+
+@7 Field sets | swap
+`<legend>` names a ⟦single⟧ form control.
+F || `<legend>` captions a whole field set. A single control is named with `<label>`. || The job of `<label>` was given to `<legend>`.
+
+@7 Labels | true
+Clicking a label connected to a text box puts the cursor in that box.
+T || A connected label focuses its control when clicked, which also makes small controls easier to hit.
+
+@7 Labels | swap
+A label's `for` attribute must match the control's ⟦`name`⟧.
+F || `for` must match the control's `id`. The `name` is what gets submitted to the server. || The name was swapped in for the id.
+
+@7 Form buttons | abs
+A reset button ⟦always clears every field⟧ so it is blank.
+F || Reset returns each field to its default value. If a field has a default, such as a `value` or `checked` attribute, it goes back to that, not to blank. || "Always blank" ignores default values.
+
+@7 Widgets | true
+`<input type="number">` creates a spin box.
+T || A number input shows small up and down arrows that change its value.
+
+@7 Widgets | flip
+A slider made with `<input type="range">` ⟦shows the exact value⟧ the user picks.
+F || A slider does not show its value unless you add a label or a script to display it. || The real behavior is reversed.
+
+@7 Input boxes | swap
+`type="tel"` ⟦blocks submission⟧ if the phone number is in the wrong format.
+F || Tel brings up a number keypad on phones but does not check the format, because phone formats vary. Format checking needs `pattern`. || The behavior of `type="email"` was given to tel.
+
+@7 Input boxes | true
+`type="email"` checks the format of the address before the form submits.
+T || The browser blocks submission and shows a message if the value is not a valid email format.
+
+@7 Validation | swap
+`pattern="[0-9]{5}"` accepts ⟦any number from 0 to 5⟧.
+F || `[0-9]` means any one digit, and `{5}` means exactly five of them. It requires exactly five digits, like a ZIP code. || The count in the braces was read as a largest value.
+
+@7 Validation | true
+Data that passes browser validation ⟦should still be checked⟧ by the server.
+T || Browser validation can be turned off or skipped, so the server program must check the data again. || It sounds redundant to check twice, but only the server check cannot be bypassed.
+
+@7 Validation | flip
+The `novalidate` attribute ⟦turns on⟧ validation for fields that have no rules.
+F || `novalidate` turns the browser's validation off for the whole form. || The effect is reversed.
+
+@7 Hidden fields | swap
+Hidden fields are a ⟦secure⟧ place to store passwords.
+F || Hidden fields are not shown on the page, but anyone can see their values in the page source. They are not secure. || Hidden from view was confused with secure.
+
+@7 Validation | true
+The `:focus` pseudo-class matches the form control the user is currently in.
+T || It is often used to change the border or background of the active field.
+
+@8 Containers | swap
+MP4 is a ⟦codec⟧.
+F || MP4 is a container, the file format that packages the streams. A codec, such as H.264, is how the video inside was compressed. || Container and codec are swapped.
+
+@8 Codecs | true
+H.264 is a video codec.
+T || H.264 compresses video, and it is commonly packaged inside an MP4 container. Codecs and containers get mixed up so often that it is easy to doubt this one.
+
+@8 Codecs | swap
+⟦Lossless⟧ compression throws away details that are hard to notice.
+F || That describes lossy compression. Lossless compression keeps every bit of data, so the original can be rebuilt exactly. || Lossless was swapped for lossy.
+
+@8 Codecs | true
+Lossy compression ⟦permanently⟧ removes data from the file.
+T || The details it removes cannot be restored, which is the tradeoff for a much smaller file. || "Permanently" sounds extreme, but that is exactly what lossy means.
+
+@8 Codecs | swap
+The main disadvantage of lossless compression is ⟦lower quality⟧.
+F || Lossless keeps full quality. Its main disadvantage is that the files stay much larger. || The disadvantage of lossy was given to lossless.
+
+@8 Containers | swap
+A container ⟦compresses⟧ the audio and video inside it.
+F || The codec does the compressing. The container packages the compressed streams together with information about them. || The codec's job was given to the container.
+
+@8 Media players and plug-ins | true
+A plug-in runs inside a web page as an embedded object.
+T || Plug-ins are placed with elements like `<embed>` or `<object>` and draw their content inside the page.
+
+@8 Media players and plug-ins | abs
+Plug-ins work on ⟦every⟧ mobile device.
+F || Many mobile devices do not support plug-ins, which is one of the main problems with relying on them. || "Every" contradicts one of the main reasons HTML5 replaced plug-ins.
+
+@8 Audio element | swap
+The `controls` attribute makes media ⟦play automatically⟧.
+F || `controls` shows the browser's play, pause, and volume buttons. Playing automatically is what `autoplay` does. || The effect of `autoplay` was given to `controls`.
+
+@8 Audio element | true
+Many browsers only allow autoplay when the media is muted.
+T || Browsers block autoplay with sound so pages do not suddenly start making noise.
+
+@8 Audio element | abs
+A browser plays ⟦every⟧ `<source>` inside a `<video>` element, one after another.
+F || The sources are alternative versions of the same video. The browser plays the first one it supports and skips the rest. || "Every" turns alternatives into a playlist.
+
+@8 Audio element | true
+Fallback content inside `<audio>` appears ⟦only⟧ in browsers that cannot play the audio element.
+T || Browsers that support `<audio>` ignore the content inside it and show the player. || "Only" is usually a trap, but here it is accurate.
+
+@8 Video element | swap
+A video's `poster` image appears ⟦after the video ends⟧.
+F || The poster appears before the video starts playing. || Before was swapped for after.
+
+@8 Text tracks | flip
+⟦Captions translate⟧ dialogue, while subtitles describe sounds for viewers who cannot hear.
+F || It is the reverse. Captions transcribe dialogue and sounds for viewers who cannot hear, and subtitles translate dialogue into another language. || The two track kinds are swapped.
+
+@8 WebVTT | true
+A WebVTT file ⟦must⟧ begin with the word WEBVTT.
+T || The first line of the file must say WEBVTT, followed by the cues. || "Must" sounds strict, but the format requires it.
+
+@8 WebVTT | swap
+WebVTT cue times are separated by ⟦a single hyphen⟧.
+F || Cue times are separated by an arrow, `-->`, as in `00:00:05.000 --> 00:00:09.500`. || A single hyphen was swapped in for the arrow.
+
+@8 WebVTT | swap
+Styling the ⟦`<track>` element⟧ changes how captions look.
+F || The track element is never displayed, so styling it does nothing. Caption text is styled with the `::cue` pseudo-element. || The element was swapped in for the pseudo-element.
+
+@8 Text tracks | true
+The `default` attribute on a `<track>` turns that track on automatically.
+T || Without it, users have to pick the track from the player's menu.
+
+@8 Transitions | swap
+A transition with no duration set takes ⟦1 second⟧ by default.
+F || The default duration is 0 seconds, so the change happens instantly. || A reasonable sounding number was swapped in for 0.
+
+@8 Transitions | swap
+In `transition: color 0.5s ease 1s;`, 0.5s is the ⟦delay⟧.
+F || The first time listed is the duration and the second is the delay. 0.5s is the duration and 1s is the delay. || Duration and delay are swapped.
+
+@8 Transitions | flip
+`ease-in` ⟦starts fast⟧ and slows down at the end.
+F || `ease-in` starts slowly and speeds up. Starting fast and slowing down is `ease-out`. || The two timing functions are swapped.
+
+@8 Keyframe animations | true
+In a `@keyframes` rule, `from` means the same as 0%.
+T || `from` is 0% and `to` is 100%.
+
+@8 Keyframe animations | swap
+Keyframe animations ⟦need a trigger⟧, such as hover, before they start.
+F || Keyframe animations can run on their own as soon as the page loads. Needing a trigger is how transitions work. || The behavior of transitions was given to animations.
+
+@8 Keyframe animations | swap
+`animation-fill-mode: ⟦backwards⟧;` keeps the final keyframe's styles after the animation ends.
+F || `forwards` keeps the final keyframe's styles. `backwards` applies the first keyframe's styles during any delay before the animation starts. || Backwards was swapped in for forwards.
+
+@8 Keyframe animations | true
+`animation-iteration-count: infinite;` repeats an animation forever.
+T || The default is 1. `infinite` keeps the animation looping.
+
+@8 Keyframe animations | swap
+`animation-direction: alternate;` plays the animation ⟦backward every time⟧.
+F || `alternate` plays forward, then backward, then forward again on each repeat. Playing backward every time is `reverse`. || The effect of `reverse` was given to `alternate`.
 
 </script>
 
@@ -3507,9 +4336,30 @@ function parseVocab(txt){
 function exHTML(x){return esc(x.replace(/\\n/g,"\n")).replace(/⟦([\s\S]*?)⟧/g,"<mark>$1</mark>");}
 function exBlock(x){return x?`<pre class="ex"><code>${exHTML(x)}</code></pre>`:"";}
 const VOCAB=parseVocab(document.getElementById("vocab").textContent);
+function parseTF(txt){
+  const out=[];let cur=null,inCode=false;
+  for(const raw of txt.split("\n")){
+    const line=raw.replace(/\r$/,"");
+    if(inCode){if(line.trim()==="```"){inCode=false;continue;}cur.code.push(line);continue;}
+    const h=line.match(/^@(\d)\s+(.+?)\s*\|\s*(\w+)\s*$/);
+    if(h){if(cur)out.push(cur);cur={m:+h[1],topic:h[2],trap:h[3],q:"",code:[],ans:null,e:"",note:""};continue;}
+    if(!cur)continue;
+    if(line.trim()==="```"){inCode=true;continue;}
+    const v=line.match(/^([TF]) \|\| (.*)$/);
+    if(v){const p=v[2].split(/\s*\|\|\s*/);cur.ans=v[1];cur.e=p[0];cur.note=p[1]||"";continue;}
+    if(line.trim())cur.q+=(cur.q?" ":"")+line.trim();
+  }
+  if(cur)out.push(cur);
+  return out.filter(x=>x.ans).map(x=>{const code=x.code.join("\n").replace(/\s+$/,""),isT=x.ans==="T";
+    return {tf:true,m:x.m,topic:x.topic,trap:x.trap,q:x.q,code,ans:x.ans,e:x.e,note:x.note,id:"tf"+x.m+"-"+hash(x.q+"|"+code),
+      opts:[{t:"True",ok:isT,e:x.e},{t:"False",ok:!isT,e:x.e}]};});
+}
+const TF=parseTF(document.getElementById("tfbank").textContent);
+const TRAPS={abs:"Absolute word",swap:"One swapped detail",flip:"Reversed relationship",half:"Half true, half false",true:"True, but sounds like a trap"};
+function qHTML(q,reveal){return fmt(q.q).replace(/\u27E6([\s\S]*?)\u27E7/g,reveal?`<mark class="trapw${q.ans==="T"?" safe":""}">$1</mark>`:"$1");}
 
 /* ---------- Saved progress ---------- */
-function blank(){return {q:{},flags:{},sims:[],vt:{}};}
+function blank(){return {q:{},flags:{},sims:[],vt:{},tfs:[]};}
 function load(){try{const r=localStorage.getItem(KEY);if(r)return Object.assign(blank(),JSON.parse(r));}catch(e){}return blank();}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 let S=load();
@@ -3535,8 +4385,8 @@ function prioritized(pool,n){
     return {q,p:p+Math.random()*0.6};
   }).sort((a,b)=>a.p-b.p).slice(0,n).map(x=>x.q);
 }
-function stratified(n,mods){
-  const pool=BANK.filter(q=>mods.includes(q.m));n=Math.min(n,pool.length);
+function stratified(n,mods,src){
+  const pool=(src||BANK).filter(q=>mods.includes(q.m));n=Math.min(n,pool.length);
   const alloc=mods.map(m=>{const c=pool.filter(q=>q.m===m).length,exact=n*c/pool.length;return {m,c,k:Math.floor(exact),r:exact-Math.floor(exact)};});
   let left=n-alloc.reduce((a,x)=>a+x.k,0);
   alloc.slice().sort((a,b)=>b.r-a.r).forEach(x=>{if(left>0&&x.k<x.c){x.k++;left--;}});
@@ -3545,7 +4395,7 @@ function stratified(n,mods){
 }
 
 /* ---------- Home ---------- */
-let session=null,timerId=null,builderMsg="",introDone=false;
+let session=null,timerId=null,builderMsg="",introDone=false,tfScope="all",tfLen=25,tfStyle="practice";
 function modTile(m){
   const st=modStats(m);
   return `<button class="mtile" data-mod="${m}" data-tip="Start 15 questions" style="--mc:${MODULES[m].color}" aria-label="Practice module ${m}, ${st.pct} percent mastered">
@@ -3561,6 +4411,8 @@ function renderHome(){
   const best=S.sims.length?Math.max(...S.sims.map(s=>s.pct)):null;
   const last=S.sims.length?S.sims[S.sims.length-1]:null;
   const lastTxt=last?` Last score: ${last.pct}%${last.scope?` on ${SCOPES[last.scope].label}`:""}. Best score: ${best}%.`:"";
+  const tfDone=TF.filter(q=>S.q[q.id]&&S.q[q.id].last).length,tfl=S.tfs.length?S.tfs[S.tfs.length-1]:null;
+  const tfLast=tfl?` Last score: ${tfl.pct}%. Best score: ${Math.max(...S.tfs.map(x=>x.pct))}%. ${tfDone} of ${TF.length} statements answered correctly on your latest try.`:"";
   const halfPct=ms=>{const qs=BANK.filter(q=>ms.includes(q.m));return qs.length?Math.round(qs.filter(q=>S.q[q.id]&&S.q[q.id].last).length/qs.length*100):0;};
   const intro=!introDone;introDone=true;
   app.innerHTML=`
@@ -3585,6 +4437,11 @@ function renderHome(){
         <div class="row"><select id="simscope" aria-label="Exam coverage"><option value="all" ${simScope==="all"?"selected":""}>All 8 modules (cumulative)</option><option value="late" ${simScope==="late"?"selected":""}>Modules 5 to 8 only</option><option value="early" ${simScope==="early"?"selected":""}>Modules 1 to 4 only</option></select>
         <select id="simlen" aria-label="Exam length">${Object.keys(LENGTHS).map(n=>`<option value="${n}" ${+n===simLen?"selected":""}>${n} questions, ${LENGTHS[n]} minutes</option>`).join("")}</select></div></div>
         <button class="btn" data-act="sim">Start exam</button></div>
+      <div class="mode prof"><div><h3>Annoying professor challenge</h3><p>${TF.length} true or false statements worded to trip you up with absolute words, one swapped detail, reversed relationships, and true statements that sound wrong. After each answer, the exact word that made it false gets underlined.${tfLast}</p>
+        <div class="row"><select id="tfscope" aria-label="Challenge coverage"><option value="all" ${tfScope==="all"?"selected":""}>All 8 modules</option><option value="late" ${tfScope==="late"?"selected":""}>Modules 5 to 8 only</option><option value="early" ${tfScope==="early"?"selected":""}>Modules 1 to 4 only</option></select>
+        <select id="tflen" aria-label="Number of statements"><option value="25" ${tfLen===25?"selected":""}>25 statements</option><option value="50" ${tfLen===50?"selected":""}>50 statements</option><option value="999" ${tfLen===999?"selected":""}>Every statement</option></select>
+        <select id="tfstyle" aria-label="Challenge style"><option value="practice" ${tfStyle==="practice"?"selected":""}>Show the answer after each</option><option value="sim" ${tfStyle==="sim"?"selected":""}>Exam style, graded at the end</option></select></div></div>
+        <button class="btn" data-act="tf">Start challenge</button></div>
       <div class="mode"><div><h3>Missed questions</h3><p>${missed.length?`${missed.length} question${missed.length===1?"":"s"} you got wrong on your most recent try.`:"Questions you get wrong will collect here."}</p></div><button class="btn ghost" data-act="missed" ${missed.length?"":"disabled"}>Review missed</button></div>
       <div class="mode"><div><h3>Flagged questions</h3><p>${flagged.length?`${flagged.length} question${flagged.length===1?"":"s"} you flagged to revisit.`:"Flag any question during a quiz to save it here."}</p></div><button class="btn ghost" data-act="flagged" ${flagged.length?"":"disabled"}>Review flagged</button></div>
       <div class="mode"><div><h3>Vocabulary</h3><p>Test yourself on ${VOCAB.length} key terms and check them off. ${VOCAB.filter(vDone).length} of ${VOCAB.length} checked off so far.</p></div><button class="btn ghost" data-act="vocab">Study vocabulary</button></div>
@@ -3617,7 +4474,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measureHero);
 /* ---------- Sessions ---------- */
 function start(qs,mode,title,minutes){
   if(!qs.length)return;
-  session={mode,title,i:0,streak:0,items:qs.map(q=>({q,order:shuffle(q.opts.map((_,i)=>i)),chosen:null}))};
+  session={mode,title,i:0,streak:0,tf:qs.every(q=>q.tf),items:qs.map(q=>({q,order:q.tf?[0,1]:shuffle(q.opts.map((_,i)=>i)),chosen:null}))};
   if(mode==="sim"){session.endAt=Date.now()+minutes*60000;startTimer();}
   renderQ();window.scrollTo(0,0);
 }
@@ -3633,7 +4490,7 @@ function optionsHTML(it,reveal,sim){
       if(o.ok){cls+=" ok"+(it.fresh?" flash":"");tag=mine?"Your answer, correct":"Correct answer";}
       else if(mine){cls+=" bad"+(it.fresh?" shake":"");tag="Your answer";}
     }else if(sim&&mine)cls+=" picked";
-    return `<li><button class="${cls}" data-oi="${oi}" ${reveal?"disabled":""}><span class="key">${"ABCD"[k]}</span><span class="otext">${fmt(o.t)}${tag?`<span class="otag">${tag}</span>`:""}</span></button></li>`;
+    return `<li><button class="${cls}" data-oi="${oi}" ${reveal?"disabled":""}><span class="key">${q.tf?"TF"[k]:"ABCD"[k]}</span><span class="otext">${fmt(o.t)}${tag?`<span class="otag">${tag}</span>`:""}</span></button></li>`;
   }).join("");
 }
 function explainHTML(it){
@@ -3648,6 +4505,20 @@ function explainHTML(it){
       <p class="rule"><span class="cb" aria-hidden="true">\u2713</span><span>${fmt(right.t)}</span></p>
       <p>${clean(right.e)}</p>${right.ex&&!q.exShown?exBlock(right.ex):""}
       <h3>Why the others are wrong</h3><ul>${others}</ul>
+    </div></aside>`;
+}
+function tfExplainHTML(it){
+  const q=it.q,isT=q.ans==="T",missed=it.chosen===null||!q.opts[it.chosen].ok,marked=/\u27E6/.test(q.q);
+  const head=isT?(marked?"Why it sounds like a trap":"No trap here"):"The trap";
+  const note=q.note||(isT?"Not every statement is a trick. Mixing in plain true ones is how this style of test gets you to second-guess yourself.":"");
+  return `<aside class="explain tfpane${missed?" missed":""}" aria-live="polite">
+    <div class="pane-head"><h2>${isT?"It's true":"It's false"}</h2></div>
+    <div class="pane-body">
+      <p class="tfstate">${qHTML(q,true)}</p>
+      <p>${fmt(q.e)}</p>
+      <h3>${head}</h3>
+      <p><span class="traptag${isT?" safe":""}">${TRAPS[q.trap]}</span></p>
+      ${note?`<p>${fmt(note)}</p>`:""}
     </div></aside>`;
 }
 function renderQ(){
@@ -3671,20 +4542,20 @@ function renderQ(){
       <button class="btn ghost" data-act="exit">Exit</button>
       <span class="count">Question ${s.i+1} of ${n}</span>
       ${sim?"":streakChip(s)}
-      ${sim?`<span class="timer" id="timer">${clock(s.endAt-Date.now())}</span>`:q.vocab?`<span class="vtag">Vocabulary</span>`:`<button class="flag" data-act="flag" aria-pressed="${!!S.flags[q.id]}">${S.flags[q.id]?"Flagged":"Flag"}</button>`}
+      ${sim?`<span class="timer" id="timer">${clock(s.endAt-Date.now())}</span>`:(q.vocab||q.tf)?`<span class="vtag">${q.tf?"True or false":"Vocabulary"}</span>`:`<button class="flag" data-act="flag" aria-pressed="${!!S.flags[q.id]}">${S.flags[q.id]?"Flagged":"Flag"}</button>`}
     </div>
     <div class="prog" aria-hidden="true"><span style="width:${Math.round(done/n*100)}%"></span></div>
     <div class="qlayout${reveal?" split":""}"><div>
     <article class="qcard" style="--mc:${MODULES[q.m].color}">
       <div class="qmeta"><span>Module ${q.m}: ${MODULES[q.m].short}</span><span>${esc(q.topic)}</span></div>
-      <p class="qtext">${fmt(q.q)}</p>
+      ${q.tf?`<p class="qlead">True or false?</p><p class="qstate">${qHTML(q,reveal)}</p>`:`<p class="qtext">${fmt(q.q)}</p>`}
       ${q.code?`<pre><code>${esc(q.code)}</code></pre>`:""}
-      <ol class="opts">${optionsHTML(it,reveal,sim)}</ol>
+      <ol class="opts${q.tf?" tf":""}">${optionsHTML(it,reveal,sim)}</ol>
     </article>
     <div class="qnav">${nav}</div>
-    ${sim?`<div class="row"><button class="flag" data-act="flag" aria-pressed="${!!S.flags[q.id]}">${S.flags[q.id]?"Flagged":"Flag for later"}</button><button class="linkish" data-act="submit">Submit now</button></div>`:""}
-    ${reveal?`<p class="hint">Press Enter or the right arrow to continue, or the left arrow to go back.</p>`:""}
-    </div>${reveal?explainHTML(it):""}</div>`;
+    ${sim?`<div class="row">${q.tf?"":`<button class="flag" data-act="flag" aria-pressed="${!!S.flags[q.id]}">${S.flags[q.id]?"Flagged":"Flag for later"}</button>`}<button class="linkish" data-act="submit">Submit now</button></div>`:""}
+    ${reveal?`<p class="hint">Press Enter or the right arrow to continue, or the left arrow to go back.</p>`:q.tf?`<p class="hint">Press T for true or F for false.</p>`:""}
+    </div>${reveal?(q.tf?tfExplainHTML(it):explainHTML(it)):""}</div>`;
   app.classList.toggle("wide",reveal);
   it.fresh=false;s.pop=false;
   if(reveal){const b=app.querySelector(".qnav .btn");if(b)b.focus({preventScroll:true});}
@@ -3703,8 +4574,10 @@ function finish(){
   if(s.mode==="sim"){
     s.items.forEach(it=>{if(it.chosen!==null)record(it.q.id,it.q.opts[it.chosen].ok);});
     const c=s.items.filter(it=>it.chosen!==null&&it.q.opts[it.chosen].ok).length;
-    S.sims.push({d:Date.now(),c,n:s.items.length,pct:Math.round(c/s.items.length*100),scope:s.scope||"all"});save();
+    const rec={d:Date.now(),c,n:s.items.length,pct:Math.round(c/s.items.length*100),scope:s.scope||"all"};
+    if(s.tf)S.tfs.push(rec);else S.sims.push(rec);save();
   }
+  if(s.mode!=="sim"&&s.tf){const it=s.items.filter(x=>x.chosen!==null),c=it.filter(x=>x.q.opts[x.chosen].ok).length;if(it.length)S.tfs.push({d:Date.now(),c,n:it.length,pct:Math.round(c/it.length*100),scope:s.scope||"all"});save();}
   s.finished=true;renderResults();window.scrollTo(0,0);
 }
 function renderResults(){
@@ -3715,13 +4588,16 @@ function renderResults(){
   const rows=MODS.map(m=>{const mi=items.filter(it=>it.q.m===m);if(!mi.length)return"";const mc=mi.filter(right).length;
     return `<tr><td>Module ${m}: ${MODULES[m].short}</td><td class="num">${mc} of ${mi.length}</td><td class="num">${Math.round(mc/mi.length*100)}%</td></tr>`;}).join("");
   const wrong=items.filter(it=>!right(it));
-  const review=items.map((it,k)=>`<details style="--mc:${MODULES[it.q.m].color}"><summary><span class="${right(it)?"res-ok":"res-bad"}">${right(it)?"Correct":it.chosen===null?"Unanswered":"Missed"}</span> &nbsp;${k+1}. ${fmt(it.q.q)}</summary>
-      ${it.q.code?`<pre><code>${esc(it.q.code)}</code></pre>`:""}<ol class="opts" style="margin-top:10px">${optionsHTML(it,true,false)}</ol>${explainHTML(it)}</details>`).join("");
+  const trapRows=s.tf?Object.keys(TRAPS).map(t=>{const ti=items.filter(it=>it.q.trap===t);if(!ti.length)return null;const tm=ti.filter(it=>!right(it)).length;return {t,n:ti.length,miss:tm};}).filter(Boolean).sort((a,b)=>b.miss/b.n-a.miss/a.n):[];
+  const trapTable=trapRows.length?`<h2 style="margin-top:28px">Traps that caught you</h2><table><thead><tr><th>Trap</th><th class="num">Missed</th><th class="num">Miss rate</th></tr></thead><tbody>${trapRows.map(r=>`<tr><td><span class="traptag${r.t==="true"?" safe":""}">${TRAPS[r.t]}</span></td><td class="num">${r.miss} of ${r.n}</td><td class="num">${Math.round(r.miss/r.n*100)}%</td></tr>`).join("")}</tbody></table>`:"";
+  const review=items.map((it,k)=>`<details style="--mc:${MODULES[it.q.m].color}"><summary><span class="${right(it)?"res-ok":"res-bad"}">${right(it)?"Correct":it.chosen===null?"Unanswered":"Missed"}</span> &nbsp;${k+1}. ${qHTML(it.q,true)}</summary>
+      ${it.q.code?`<pre><code>${esc(it.q.code)}</code></pre>`:""}<ol class="opts${it.q.tf?" tf":""}" style="margin-top:10px">${optionsHTML(it,true,false)}</ol>${it.q.tf?tfExplainHTML(it):explainHTML(it)}</details>`).join("");
   app.innerHTML=`
     <h1>${esc(s.title)} results</h1>
     <p class="score">${c} of ${n} correct (${pct}%)</p>
     <p class="sub">${n===0?"You did not answer any questions.":pct===100?"Perfect score. Every question in this set was correct.":pct>=90?"Strong result. Keep the missed ones in rotation until they stick.":pct>=70?"Solid. Review the explanations for the ones you missed, then retry them.":"Go through the explanations below, then drill the missed questions until they turn green."}</p>
     ${rows?`<table><thead><tr><th>Module</th><th class="num">Score</th><th class="num">Percent</th></tr></thead><tbody>${rows}</tbody></table>`:""}
+    ${trapTable}
     <div class="row">${wrong.length?`<button class="btn" data-act="retry">Retry the ${wrong.length} I missed</button>`:""}<button class="btn ghost" data-act="home">${returnTo==="vocab"?"Back to vocabulary":"Back to home"}</button></div>
     <h2 style="margin-top:28px">Review every question</h2>
     <div class="review">${review}</div>`;
@@ -3878,6 +4754,11 @@ app.addEventListener("click",e=>{
   if(a==="vreset"){if(confirm("Erase all vocabulary progress? Every term goes back into rotation.")){S.vt={};save();renderVocab();}return;}
   if(a==="quick")start(prioritized(BANK,10),"practice","Quick 10");
   else if(a==="sim"){simScope=el("simscope").value;simLen=+el("simlen").value;start(stratified(simLen,SCOPES[simScope].mods),"sim","Final exam simulation",LENGTHS[simLen]);session.scope=simScope;}
+  else if(a==="tf"){tfScope=el("tfscope").value;tfLen=+el("tflen").value;tfStyle=el("tfstyle").value;
+    const mods=SCOPES[tfScope].mods,pool=TF.filter(q=>mods.includes(q.m)),n=Math.min(tfLen,pool.length);
+    if(tfStyle==="sim")start(stratified(n,mods,TF),"sim","Annoying professor challenge",Math.max(5,Math.ceil(n*0.6)));
+    else start(shuffle(prioritized(pool,n)),"practice","Annoying professor challenge");
+    session.scope=tfScope;}
   else if(a==="missed")start(shuffle(BANK.filter(q=>S.q[q.id]&&S.q[q.id].last===false)),"practice","Missed questions");
   else if(a==="flagged")start(shuffle(BANK.filter(q=>S.flags[q.id])),"practice","Flagged questions");
   else if(a==="build"){
@@ -3897,8 +4778,8 @@ app.addEventListener("click",e=>{
   else if(a==="finish")finish();
   else if(a==="submit"){const left=s.items.filter(it=>it.chosen===null).length;if(!left||confirm(`You have ${left} unanswered question${left===1?"":"s"}. Submit anyway?`))finish();}
   else if(a==="flag"){const id=s.items[s.i].q.id;if(S.flags[id])delete S.flags[id];else S.flags[id]=true;save();renderQ();}
-  else if(a==="exit"){if(s.mode!=="sim"||confirm("Leave the simulation? Your answers will not be scored."))goBack();}
-  else if(a==="retry")start(shuffle(s.retry),"practice","Missed questions retry");
+  else if(a==="exit"){if(s.mode!=="sim"||confirm(s.tf?"Leave the challenge? Your answers will not be scored.":"Leave the simulation? Your answers will not be scored."))goBack();}
+  else if(a==="retry"){const sc=s.scope;start(shuffle(s.retry),"practice",s.tf?"Annoying professor challenge":"Missed questions retry");if(session)session.scope=sc;}
   else if(a==="home")goBack();
   else if(a==="reset"){if(confirm("Erase all saved progress, flags, and simulation scores?")){S=blank();save();renderHome();}}
 });
@@ -3913,7 +4794,8 @@ document.addEventListener("keydown",e=>{
   }
   if(!session||session.finished||e.target.matches("input,select,textarea")||e.metaKey||e.ctrlKey||e.altKey)return;
   const s=session,it=s.items[s.i],sim=s.mode==="sim";
-  const k=e.key.toLowerCase(),idx="1234".indexOf(k)>-1?"1234".indexOf(k):"abcd".indexOf(k);
+  const k=e.key.toLowerCase();let idx="1234".indexOf(k)>-1?"1234".indexOf(k):"abcd".indexOf(k);
+  if(it.q.tf)idx=k==="t"||k==="1"?0:k==="f"||k==="2"?1:-1;
   if(idx>-1&&idx<it.order.length&&(sim||it.chosen===null)){e.preventDefault();choose(it.order[idx]);return;}
   const fwd=(e.key==="Enter"||e.key==="ArrowRight")&&!sim&&it.chosen!==null;
   if(fwd){e.preventDefault();if(s.i===s.items.length-1){if(e.key==="Enter")finish();}else{s.i++;renderQ();window.scrollTo(0,0);}}
